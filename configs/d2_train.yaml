@@ -1,0 +1,20 @@
+# D2 학습 설정 (#13). tools/train_d2.py 가 읽어 Ultralytics(8.4.213) train 인자로 넘긴다.
+model: models/yolo11n.pt # D1과 같은 COCO 사전학습 YOLO11n 에서 시작 (docs/d1.md 다운로드 명령)
+data: data/d2_dataset/data.yaml # tools/build_dataset.py 출력 (장소 단위 분할)
+epochs: 80
+patience: 30 # val 이 장소 C 하나(111장)라 점수가 흔들려 20 은 너무 일찍 멈춤 (1차 학습: 23에포크 최고, 43에포크 중단)
+imgsz: 960 # 원본 1080x1920. 640 이면 신호등이 7~18px 로 줄어 놓침. 960 이면 10~27px (계산량 2.25배)
+classes: [0, 1, 2, 3] # ped_red·ped_green·ped_off·car_signal 만 학습. 점자블록(4·5)은 #14 범위 제외
+batch: 8
+device: cpu
+workers: 2
+seed: 0
+deterministic: true
+project: models/d2_runs # models/** 는 git 제외. 가중치는 Release 또는 드라이브 models/
+name: train_960_v2 # d2_v1.pt 를 만든 학습 (2026-11-26)
+judge_conf: 0.25 # 완료 판정 확신도 (앱 검출 기준과 같게). tools/train_d2.py 만 쓰고 Ultralytics 에는 안 넘긴다
+
+# 색과 위·아래 위치가 정답인 데이터라 바꾸면 안 되는 증강 (CONTRIBUTING.md 7절)
+hsv_h: 0.0 # 색상 증강 끔: 빨강이 초록 쪽으로 바뀌면 라벨과 사진이 어긋난다
+flipud: 0.0 # 위아래 뒤집기 끔: 빨강(위)·초록(아래) 위치가 바뀐다
+fliplr: 0.5 # 좌우 뒤집기는 위·아래 순서를 바꾸지 않으므로 유지
