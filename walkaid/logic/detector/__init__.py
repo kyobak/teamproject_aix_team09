@@ -11,4 +11,8 @@ def make_detector(name: str, config: dict) -> Detector:
         from walkaid.logic.detector.yolo import YOLODetector
 
         return YOLODetector(config)
-    raise ValueError(f"아직 없는 검출기입니다: {name} (d2 는 #13)")
+    if name == "d2":
+        from walkaid.logic.detector.yolo_d2 import YOLOD2Detector
+
+        return YOLOD2Detector(config)
+    raise ValueError(f"아직 없는 검출기입니다: {name}")
