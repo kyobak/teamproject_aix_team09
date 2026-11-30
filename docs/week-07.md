@@ -48,7 +48,7 @@ flowchart LR
 | 계층 / Layer | 모듈·파일 / Modules | 의존하지 않는 것 / Does not depend on |
 |---|---|---|
 | 표현 / Presentation | `walkaid/present/announcer.py` (상태별 음성 문구와 진동 패턴, 상태가 바뀔 때만 안내), `walkaid/present/debug_view.py` (검출 박스, 신호 색, 현재 상태를 겹쳐 보여주는 시연 화면) | 검출 방법(D0·D1·D2), HSV 값, 입력이 웹캠인지 파일인지 |
-| 로직 / Logic | `walkaid/logic/preprocess.py`, `walkaid/logic/detector/base.py` (Detector 인터페이스), `walkaid/logic/detector/opencv_rule.py`(D0), `walkaid/logic/detector/yolo.py`(D1·D2: 가중치 파일만 다름), `walkaid/logic/signal_color.py`, `walkaid/logic/paving_offset.py`, `walkaid/logic/scene_state.py`, `walkaid/logic/signal_fsm.py` | 안내 방식(음성·진동·화면), 카메라 장치, 라벨링 도구, 학습 방법 |
+| 로직 / Logic | `walkaid/logic/preprocess.py`, `walkaid/logic/detector/base.py` (Detector 인터페이스), `walkaid/logic/detector/opencv_rule.py`(D0), `walkaid/logic/detector/yolo.py`(D1), `walkaid/logic/detector/yolo_d2.py`(D2), `walkaid/logic/signal_color.py`, `walkaid/logic/paving_offset.py`, `walkaid/logic/scene_state.py`, `walkaid/logic/signal_fsm.py` | 안내 방식(음성·진동·화면), 카메라 장치, 라벨링 도구, 학습 방법 |
 | 데이터 / Data | `walkaid/io/camera_source.py` (`frames()` 하나로 웹캠·mp4 제공), `models/*.pt`, `config.yaml`, `data/` (블러 처리 프레임, YOLO 라벨, `clips.csv`, 장소 단위 분할 목록), `logs/decisions.csv` (상태 변화와 시각만, 이미지 없음), `tools/` (블러, 프레임 추출, 분할, 평가 스크립트) | 상태 머신 규칙, 안내 문구 |
 
 **SceneState 스키마 (모듈 사이 유일한 약속)**
@@ -137,12 +137,12 @@ flowchart LR
 | 입력 | `camera_source` 외에 폰 카메라 JPEG 를 HTTPS 로 받는 `walkaid/frame_server.py` 추가 (#44) | 검출기 인터페이스, `SceneState` 스키마 |
 | 표현 | 폰 웹앱 `webapp/` 이 음성·진동을 낸다. 문구·진동 패턴은 `announcer.py` 와 같아야 하고 테스트가 검사한다 (#45) | 상태별 안내 문구와 진동 패턴 |
 | 안전 | 입력이 1초 넘게 끊기면 서버·웹앱 양쪽에서 UNKNOWN. 다른 폰 세션은 기존 입력이 끊긴 뒤에만 시작 → 상태 머신이 처음부터 다시 봐야 CROSS | `signal_fsm.py` (한 줄도 안 바뀜) |
-| 검출기 | D1(`yolo.py`, #12) 추가. D2 는 같은 인터페이스로 학습 중(#13) | `signal_fsm`·`announcer` 는 검출기가 바뀌어도 그대로 |
+| 검출기 | D1(`yolo.py`, #12)과 D2(`yolo_d2.py`, #13)를 추가했다. 처음에는 D1·D2가 가중치만 다른 한 파일이 될 거라고 봤지만, D2는 색을 YOLO 클래스(`ped_red`·`ped_green`·`ped_off`)로 정해서 `signal_color.py`를 쓰지 않으므로 파일을 나눴다. 시연은 D2로 한다 | `signal_fsm`·`announcer` 는 검출기가 바뀌어도 그대로 |
 | 평가 | 검출기 정확도(`tools/eval_signal.py`)에 더해 상태 머신 출력 지표(`tools/eval_fsm.py`) | 같은 정답 파일·같은 제외 규칙 |
 
 **계획했지만 만들지 않은 모듈**: `preprocess.py`(ROI·리사이즈는 각 검출기 안에서 처리), `paving_offset.py`(#14 Won't), `logs/decisions.csv`(실행 기록이 필요한 기능이 없어 만들지 않음 — 저장하지 않는 데이터가 하나 더 늘었다).
 
-**설계 근거 확인**: 7주차에 "검출 방법을 `Detector` 뒤에 감추면 D0 → D1 → D2 로 바꿔도 상태 머신과 안내는 고치지 않는다"고 했다. 실제로 D1 추가(#41)와 폰 서버 추가(#47) 모두 `signal_fsm.py`·`announcer.py` 변경 없이 머지됐다.
+**설계 근거 확인**: 7주차에 "검출 방법을 `Detector` 뒤에 감추면 D0 → D1 → D2 로 바꿔도 상태 머신과 안내는 고치지 않는다"고 했다. 실제로 D1 추가(#41), 폰 서버 추가(#47), D2 추가(#52) 모두 `signal_fsm.py`·`announcer.py` 변경 없이 머지됐다.
 
 > AI 사용 기록 → `PROMPTS.md`
 
