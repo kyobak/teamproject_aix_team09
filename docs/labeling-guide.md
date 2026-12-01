@@ -85,15 +85,8 @@ SceneState 와의 관계: 0~2 는 `signal.color` 의 `red` `green` `off`, 4~5 �
 
 - 두 박스가 **같은 클래스이고 IoU(겹친 넓이 ÷ 합친 넓이) 0.5 이상**이면 일치로 셉니다.
 - 일치율 = 일치한 박스 수 ÷ 두 사람 박스 수의 평균.
-- 자주 어긋난 경우는 이 문서의 규칙에 사례로 추가합니다. 결과는 `docs/labeling-report.md` 에 적습니다.
+- 자주 어긋난 경우는 이 문서의 규칙에 사례로 추가합니다. 2인 교차 일치율은 기간 안에 재지 못했습니다(#11).
 
-## 사진 체크리스트
+## 사례 사진
 
-사례 사진은 블러 처리한 **PNG** 로 `docs/img/` 에 둡니다(`.gitignore` 는 `docs` 안의 PNG 만 허용). 각 사진에는 박스를 그려 둡니다.
-
-- [ ] `docs/img/label-ped-red.png` — `ped_red` 올바른 예
-- [ ] `docs/img/label-ped-green.png` — `ped_green` 올바른 예
-- [ ] `docs/img/label-ped-off.png` — `ped_off` 올바른 예 (점멸 중 꺼진 순간)
-- [ ] `docs/img/label-car-signal.png` — 보행 신호등과 차량 신호등이 함께 보이는 장면
-- [ ] `docs/img/label-paving.png` — 선형·점형 점자블록이 함께 보이는 장면
-- [ ] `docs/img/label-skip.png` — 라벨하지 않는 예 (가려짐, 역광, 너무 작음 중 하나 이상)
+사례 사진은 저장소에 넣지 않습니다. 블러 처리한 사진이어도 번호판은 자동으로 가리지 않아(ETHICS 4절) 공개 저장소에 올리지 않기로 했습니다. 라벨 기준은 위 글과 팀 내부 공유 자료로 맞춥니다.

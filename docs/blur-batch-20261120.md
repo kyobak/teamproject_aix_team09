@@ -10,30 +10,32 @@
 
 ## Drive 영상 20개: 파일별 처리 버전
 
-[videos_blurred](https://drive.google.com/drive/folders/1dNp-GxfVsmov4Tm68wuoeeN2JR-Xg4Si)의 2026-11-20 리뷰 대응 시점 목록입니다. 이번 배치의 4개는 파일명·크기·업로드 ID를 대조했습니다. 기존 IMG 16개는 2026-11-20 사용자가 동일한 Haar 제거 버전으로 처리했다고 추가 확인했습니다. 파일명만으로 처리 버전을 추정하지 않았습니다.
+공개 저장소라 Drive 링크는 넣지 않고 파일 이름만 적습니다. 파일은 팀원 4명에게만 공유된 폴더에 있습니다.
+
+팀 공유 드라이브 `videos_blurred` 폴더의 2026-11-20 리뷰 대응 시점 목록입니다. 이번 배치의 4개는 파일명·크기·업로드 ID를 대조했습니다. 기존 IMG 16개는 2026-11-20 사용자가 동일한 Haar 제거 버전으로 처리했다고 추가 확인했습니다. 파일명만으로 처리 버전을 추정하지 않았습니다.
 
 | Drive 파일 | 처리 버전 | 확인 범위 |
 |---|---|---|
-| [_talkv_dJMcaBvL4Yx_R8kVT9kTEKRm7H5VK7YfMk_talkv_high_yunet.mp4](https://drive.google.com/file/d/1T3p9pajbfkSvgnsQWT-6Pn805ZwhkvS_/view?usp=drivesdk) | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
-| [_talkv_dJMcazxWULn_q5JK7HHJf2A2859coJMsKK_talkv_high_yunet.mp4](https://drive.google.com/file/d/19jGcV_87O69uZCYEUx9AvUGiyImX47z8/view?usp=drivesdk) | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
-| [_talkv_dJMcawnBzW6_8OfKdQnyPi9KrIiffDBAZK_talkv_high_yunet.mp4](https://drive.google.com/file/d/1CflwjcsKN2zp2pAAOCzMPpU_cnUbNOW9/view?usp=drivesdk) | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
-| [_talkv_dJMcanK2R2l_ukYYaHCHPELj2DfJc1NKBK_talkv_high_yunet.mp4](https://drive.google.com/file/d/1t63VhldWiWoBEo2w5JgbC3SK5UPC07za/view?usp=drivesdk) | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
-| [IMG_6984_blurred.mp4](https://drive.google.com/file/d/1UVomM0ifEJYbGzZNUTBAyJqvCFLO6Pjv/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6983_blurred.mp4](https://drive.google.com/file/d/1OsXA2sFvOXs9u8AowiHEVJXbPedXv_oz/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6982_blurred.mp4](https://drive.google.com/file/d/1r__RqoXimE9QC2mKIo8KtfFIEhGc0MXy/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6981_blurred.mp4](https://drive.google.com/file/d/1OF_cNQGF7G1izsAl5BaVTDCqVlzGP9it/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6980_blurred.mp4](https://drive.google.com/file/d/1xK0ZwBdrTpZLzRXCfZ295q_e2BHXb6GO/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6979_blurred.mp4](https://drive.google.com/file/d/1ckhjs5XLcKXTrbYbgnxbGejjZttCpK0T/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6978_blurred.mp4](https://drive.google.com/file/d/1FHcVPtpH4MnPKeYiy5jG6V-E5984icAr/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6977_blurred.mp4](https://drive.google.com/file/d/1-Jp2NSQUVo9f1WLQFQDFS-mMQuqX5wTB/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6976_blurred.mp4](https://drive.google.com/file/d/1JjUlIBX1Zd2J1g4DjPRmqQUXfqbdcawB/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6975_blurred.mp4](https://drive.google.com/file/d/1K5w_2O6lT-us5MtHh0aB2QqwN-JZ_Fc7/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6973_blurred.mp4](https://drive.google.com/file/d/1Of6ca6Br11vIeX4ZQHiWysOAd4pesaOa/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6972_blurred.mp4](https://drive.google.com/file/d/1cFgOtQxatA6eWKN4PQrVSjJzwk_G2_Te/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6971_blurred.mp4](https://drive.google.com/file/d/1qwX0blaPAr4Zlh0lKvnsiamq67cvnoIt/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6970_blurred.mp4](https://drive.google.com/file/d/1nsTW8ejC-Y4vjPdP4W4koHWjZqW5QJKt/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6968_blurred.mp4](https://drive.google.com/file/d/1EmOEizWFiCoG4qIJzrBgk45_d9HX_Xj_/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
-| [IMG_6967_blurred.mp4](https://drive.google.com/file/d/1bMrLVudXLVZpoS3zqn99jDEvDSv8Ywug/view?usp=drivesdk) | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `_talkv_dJMcaBvL4Yx_R8kVT9kTEKRm7H5VK7YfMk_talkv_high_yunet.mp4` | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
+| `_talkv_dJMcazxWULn_q5JK7HHJf2A2859coJMsKK_talkv_high_yunet.mp4` | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
+| `_talkv_dJMcawnBzW6_8OfKdQnyPi9KrIiffDBAZK_talkv_high_yunet.mp4` | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
+| `_talkv_dJMcanK2R2l_ukYYaHCHPELj2DfJc1NKBK_talkv_high_yunet.mp4` | PR #39 / `5680c60` / YuNet 단독 | 로컬 처리 기록·업로드 ID·파일 크기 일치 |
+| `IMG_6984_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6983_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6982_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6981_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6980_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6979_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6978_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6977_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6976_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6975_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6973_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6972_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6971_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6970_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6968_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
+| `IMG_6967_blurred.mp4` | YuNet 단독 / Haar 제거 (사용자 확인) | 정확한 커밋·실행 로그는 별도 미확인 |
 
 기존 `IMG_...` 16개는 이 배치에서 만든 파일은 아니지만, 사용자가 이번 카톡 24개와 같은 Haar 제거 버전으로 처리했다고 확인했습니다. 따라서 총 40개의 처리 방식은 YuNet 단독이며 번호판 자동 가림이 없습니다. 기존 16개의 정확한 커밋 번호·추론 설정·실행 로그까지 확인된 것은 아니므로 `5680c60`으로 단정하지 않습니다. 이번 배치 나머지 20개는 로컬 처리 완료이며 위 조회 시점에는 Drive 목록에 없었습니다.
 
