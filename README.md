@@ -1,4 +1,4 @@
-# 시각장애인 보행 도우미 — 굳건 팀 (AI+X 공학융합프로젝트 2026 가을)
+# BURI(부리) — 시각장애인 보행 도우미 · 굳건 팀 (AI+X 공학융합프로젝트 2026 가을)
 
 카메라 영상에서 보행 신호등과 점자블록을 인식해, 횡단보도에서 **건너도 되는지를 음성·진동으로 알려 주는** 보조 도구입니다.
 확실하지 않으면 "판단할 수 없습니다"라고 말하고, 절대 함부로 "건널 수 있습니다"를 내지 않는 것이 설계 원칙입니다.
@@ -6,6 +6,14 @@
 > **주의**: 학기 프로젝트 시연용입니다. 12개 영상 평가에서 시연 검출기 D2 는 잘못된 "건널 수 있습니다"가 없었지만, 규칙 기반 D0 는 점멸 중에 한 번 냈습니다([eval.md 10-2](docs/eval.md)). 다른 장소·조명에서도 그렇다는 보장은 없습니다. 이 안내만 믿고 건너지 말고, 주변 소리와 함께 판단해 주세요. 남은 위험은 [ETHICS.md](ETHICS.md) 4·5절에 있습니다.
 
 > 팀원: 박재원 · 박지성 · 강태혁 · 전시준
+
+## 한눈에 보기
+
+- **시연 영상**: https://www.youtube.com/shorts/zjC3qNp5YoY
+- **구성**: 폰 크롬 웹앱(화면은 전부 검정, 3분할·음성·진동) → 같은 Wi-Fi 노트북의 HTTPS 프레임 서버 → 검출기 D2 → 상태 머신 → 상태가 바뀔 때만 안내
+- **결과** (직접 찍은 12개 영상, [eval.md 10절](docs/eval.md)): 신호 판정 정답률 D0 83.0% / D1 16.8% / **D2 90.8%** (학습에 안 쓴 장소 95.8%). 프레임을 직접 확인한 결과 D2 의 잘못된 "건널 수 있습니다"는 0회(10-2)
+- **한계**: 노트북이 있어야 동작하고, 당사자 검증과 2칸 신호등·아이폰 실기기 시험을 하지 못했습니다 ([ETHICS.md](ETHICS.md) 4·5절)
+- **문서**: 설계 [week-07](docs/week-07.md) · 평가 [eval.md](docs/eval.md) · D2 [d2.md](docs/d2.md) · 현장조사 [field-research.md](docs/field-research.md) · AI 사용 기록 [PROMPTS.md](PROMPTS.md)
 
 ## 구조
 
@@ -132,5 +140,9 @@ PR·리뷰·CI 슬랙 알림은 [`docs/slack-notifications.md`](docs/slack-notif
 
 ## 라이선스·출처
 
-- OpenCV (Apache-2.0)
-- Ultralytics YOLO 를 D1·D2 에서 쓸 예정 (AGPL-3.0) — 도입 시 여기에 추가
+이 저장소의 코드는 [AGPL-3.0](LICENSE)으로 공개합니다. D1·D2 검출기가 AGPL-3.0 인 Ultralytics 를 쓰기 때문입니다.
+
+- Ultralytics YOLO 8.4.213 (AGPL-3.0): D1·D2 검출기. [사용 범위](docs/licenses/ultralytics.md), [전문](docs/licenses/ultralytics-AGPL-3.0.txt)
+- YuNet 얼굴 검출 모델 (MIT, OpenCV Zoo): 블러 처리. [전문](docs/licenses/yunet-MIT.txt)
+- OpenCV 4.12.0 (Apache-2.0)
+- 모델 가중치(`yolo11n.pt`, `d2_v1.pt`)와 영상·사진은 저장소에 넣지 않습니다.

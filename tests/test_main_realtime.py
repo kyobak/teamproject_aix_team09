@@ -6,6 +6,7 @@ import time
 
 import cv2
 
+import walkaid.main as main_mod
 import walkaid.present.announcer as announcer_mod
 from tests.test_announcer import FakeSpeaker
 from tests.test_opencv_rule import signal, street
@@ -34,8 +35,10 @@ def test_file_with_tts_plays_in_realtime_and_speaks_every_announcement(tmp_path,
     assert speaker.interrupted == []
 
 
-def test_file_without_tts_is_not_slowed_down(tmp_path):
+def test_file_without_tts_is_not_slowed_down(tmp_path, monkeypatch):
+    # 걸린 시간으로 재면 느린 노트북에서 가끔 실패했다(2.73·3.45초). 실제 속도를 맞추는 대기(sleep)가 없는지로 본다.
+    slept = []
+    monkeypatch.setattr(main_mod.time, "sleep", slept.append)
     video = make_video(tmp_path / "v.mp4", [("red", 30)])  # 3초
-    t0 = time.monotonic()
     run(str(video))
-    assert time.monotonic() - t0 < 2.5
+    assert slept == []
