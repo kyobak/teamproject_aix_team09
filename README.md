@@ -3,6 +3,8 @@
 카메라 영상에서 보행 신호등과 점자블록을 인식해, 횡단보도에서 **건너도 되는지를 음성·진동으로 알려 주는** 보조 도구입니다.
 확실하지 않으면 "판단할 수 없습니다"라고 말하고, 절대 함부로 "건널 수 있습니다"를 내지 않는 것이 설계 원칙입니다.
 
+> **주의**: 학기 프로젝트 시연용입니다. 실제 영상 평가에서도 빨간불 경계에서 "건널 수 있습니다"가 한 번 나왔습니다([eval.md 10절](docs/eval.md)). 이 안내만 믿고 건너지 말고, 주변 소리와 함께 판단해 주세요. 남은 위험은 [ETHICS.md](ETHICS.md) 4·5절에 있습니다.
+
 > 팀원: 박재원 · 박지성 · 강태혁 · 전시준
 
 ## 구조
@@ -49,6 +51,24 @@ python -m walkaid.main --source data/sample.mp4           # 영상 파일
 python -m walkaid.main --source 0 --tts                   # 웹캠 + 음성
 ```
 
+### D1·D2 (YOLO) 쓰기
+
+D0는 위 설치만으로 돌아갑니다. D1·D2는 Ultralytics를 따로 설치하고 가중치를 `models/`에 둡니다. 가중치는 Git에 올리지 않습니다.
+
+```bash
+pip install -r requirements-yolo.txt
+python -m walkaid.main --source data/sample.mp4 --detector d2
+```
+
+- D1 모델(`models/yolo11n.pt`) 받는 법: [docs/d1.md](docs/d1.md)
+- D2 가중치(`models/d2_v1.pt`) 위치와 해시: [docs/d2.md](docs/d2.md)
+- **macOS**: `requirements-yolo.txt` 설치가 `ResolutionImpossible`로 실패합니다. Ultralytics 8.4.213이 macOS에서 numpy 2.2.x를 받지 않는데, 우리는 OpenCV 4.12 때문에 numpy 2.2.6에 고정되어 있기 때문입니다. 평가 숫자가 이 버전들에 묶여 있어서 고정 버전은 바꾸지 않았습니다. macOS에서 D1·D2를 쓰려면 아래처럼 Ultralytics만 의존성 검사 없이 설치합니다(`pip check` 경고는 남습니다).
+
+```bash
+pip install --no-deps ultralytics==8.4.213
+pip install torch torchvision matplotlib pillow requests scipy psutil polars ultralytics-thop
+```
+
 ## 휴대폰 카메라 HTTPS 프레임 서버 (#44)
 
 노트북에서 검출기와 상태 머신을 실행합니다. 같은 Wi-Fi의 휴대폰 웹앱은 JPEG를 보내고 신호 상태를 받아 안내합니다. 같은 주소에서 #45의 웹앱을 열려면 `--web-dir`에 웹앱 빌드 폴더를 지정하세요.
@@ -66,10 +86,18 @@ mkcert -cert-file data/tls/server.pem -key-file data/tls/server-key.pem localhos
 3. 안드로이드의 인증서 설정에서 `mkcert -CAROOT` 아래 **공개 CA 인증서 `rootCA.pem`만** 신뢰하도록 설치합니다. `rootCA-key.pem`과 서버 개인키는 노트북에 둡니다. Chrome에서 접속 주소의 인증서가 유효한지 확인한 뒤 카메라를 허용합니다. 노트북 방화벽에서 필요할 때만 시연용 사설 네트워크에서 지정 포트를 허용합니다.
 
 ```powershell
-& "..\.venv\Scripts\python.exe" -X utf8 -m walkaid.frame_server --host $lan --port 8443 --detector d0 --cert data/tls/server.pem --key data/tls/server-key.pem
+& "..\.venv\Scripts\python.exe" -X utf8 -m walkaid.frame_server --host $lan --port 8443 --detector d2 --cert data/tls/server.pem --key data/tls/server-key.pem --web-dir webapp
 ```
 
-웹앱 시험 시 위 명령에 `--web-dir <웹앱-폴더>`를 추가하고, 휴대폰 Chrome에서 `https://192.168.1.20:8443/`을 엽니다. 인증서 생성에 사용한 실제 IP로 접속합니다. 노트북 선택 포트가 이미 사용 중이면 인증서는 그대로 두고 포트만 바꿀 수 있습니다. `--detector d1`은 #12의 검출기와 모델이 있는 환경, `d2`는 팩토리에 D2가 등록된 환경에서 실행합니다.
+macOS에서는 IP 확인과 실행을 이렇게 합니다.
+
+```bash
+LAN=$(ipconfig getifaddr en0)
+mkcert -cert-file data/tls/server.pem -key-file data/tls/server-key.pem localhost 127.0.0.1 $LAN
+python -m walkaid.frame_server --host $LAN --port 8443 --detector d2 --cert data/tls/server.pem --key data/tls/server-key.pem --web-dir webapp
+```
+
+`--web-dir webapp`이 #45 웹앱을 같은 주소에서 엽니다. 휴대폰 Chrome에서 `https://192.168.1.20:8443/`을 엽니다. 인증서 생성에 사용한 실제 IP로 접속합니다. 노트북 선택 포트가 이미 사용 중이면 인증서는 그대로 두고 포트만 바꿀 수 있습니다. 시연은 `--detector d2`로 했습니다. `d0`는 추가 설치 없이, `d1`·`d2`는 위 "D1·D2 (YOLO) 쓰기"를 마친 환경에서 실행합니다.
 
 #45 웹앱 없이 서버만 시험하려면 같은 실행 명령에 `--web-dir tools/frame_server_probe`를 붙입니다. 폰에서 같은 HTTPS 주소를 열고 **카메라 검사 시작**을 누르면 JPEG 30장의 왕복 시간과 입력 중단 후 상태가 표시됩니다.
 
