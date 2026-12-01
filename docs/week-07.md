@@ -8,9 +8,7 @@
 
 ### 1. 아키텍처 다이어그램 / Architecture Diagram
 
-![architecture](img/week-07-arch.png)
-
-> 손그림은 아래 흐름을 옮겨 그리면 됩니다. 실선은 실행 중 데이터 흐름, 점선은 개발·평가 때만 쓰는 흐름입니다.
+> 실선은 실행 중 데이터 흐름, 점선은 개발·평가 때만 쓰는 흐름입니다.
 
 ```mermaid
 flowchart LR
